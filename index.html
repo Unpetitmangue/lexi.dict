@@ -8,10 +8,19 @@
 </head>
 <body>
 <header>
-  <h1>Lexi <span>dictionary editor</span></h1>
+  <div class="top">
+    <h1>Lexi <span>dictionary editor</span></h1>
+    <div class="bar">
+      <label class="chk">Project <select id="pj"></select></label>
+      <button id="pn">New project</button><button id="pr">Rename</button><button id="pd">Delete project</button>
+    </div>
+  </div>
   <div class="bar">
     <button id="add" class="pri">+ New entry</button>
-    <label class="btn">Import wordlist / CSV<input type="file" id="imp" accept=".csv,.txt" hidden></label>
+    <button id="un" title="Undo (Ctrl+Z)">Undo</button>
+    <button data-fmt="b" title="Bold selected text"><b>B</b></button><button data-fmt="i" title="Italic"><i>I</i></button><button data-fmt="u" title="Underline"><u>U</u></button>
+    <select id="ff" aria-label="Font"></select><select id="fs" aria-label="Font size"></select>
+    <label class="btn">Import…<input type="file" id="imp" accept=".csv,.txt,.json" hidden></label>
     <select id="exp" aria-label="Export">
       <option value="">Export…</option>
       <option value="html">Web page (.html)</option>
@@ -31,15 +40,27 @@
       <button data-t="checks">Checks <b id="cc">0</b></button>
     </div>
     <div id="list" class="pane">
-      <input id="q" type="search" placeholder="Search the whole dictionary…" aria-label="Search">
-      <select id="fp" aria-label="Filter by part of speech"></select>
+      <input id="q" type="search" placeholder="Quick search…" aria-label="Search">
+      <div class="two">
+        <select id="fw" aria-label="Search in"><option value="">All fields</option><option value="hw">Headword</option><option value="def">Definition</option><option value="tr">Translation</option><option value="ex">Example</option></select>
+        <select id="fp" aria-label="Part of speech"></select>
+      </div>
+      <select id="fi" aria-label="Status"><option value="">All entries</option><option value="1">Incomplete only</option></select>
+      <div id="az"></div>
+      <div class="sel"><label class="chk"><input type="checkbox" id="sa"> Select all shown</label><span id="sc"></span></div>
+      <div class="two"><button id="dsel" class="dg">Delete selected</button><button id="msel">Mark incomplete</button></div>
       <ul id="ul"></ul>
+      <h3>Recent entries</h3><div id="rc"></div>
     </div>
     <div id="checks" class="pane" hidden></div>
   </aside>
   <section id="editor"></section>
-  <section class="pv"><h2>Preview</h2><article id="pv"></article></section>
+  <section class="pv">
+    <div class="pvh"><h2>Preview</h2><span class="seg"><button data-pv="html" class="on">Entry</button><button data-pv="xml">XML</button></span></div>
+    <article id="pv"></article>
+  </section>
 </main>
+<footer id="sb"></footer>
 <script src="app.js"></script>
 </body>
 </html>
