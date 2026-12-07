@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lexi – Dictionary Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Lexi <span>dictionary editor</span></h1>
+  <div class="bar">
+    <button id="add" class="pri">+ New entry</button>
+    <label class="btn">Import wordlist / CSV<input type="file" id="imp" accept=".csv,.txt" hidden></label>
+    <select id="exp" aria-label="Export">
+      <option value="">Export…</option>
+      <option value="html">Web page (.html)</option>
+      <option value="doc">Word-compatible (.doc)</option>
+      <option value="xml">XML</option>
+      <option value="csv">CSV</option>
+      <option value="json">Backup (.json)</option>
+    </select>
+    <button id="rev" title="Create target-language entries from translation equivalents">Reverse lemmas</button>
+    <label class="chk"><input type="checkbox" id="rtl"> Right-to-left</label>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="tabs">
+      <button class="on" data-t="list">Entries</button>
+      <button data-t="checks">Checks <b id="cc">0</b></button>
+    </div>
+    <div id="list" class="pane">
+      <input id="q" type="search" placeholder="Search the whole dictionary…" aria-label="Search">
+      <select id="fp" aria-label="Filter by part of speech"></select>
+      <ul id="ul"></ul>
+    </div>
+    <div id="checks" class="pane" hidden></div>
+  </aside>
+  <section id="editor"></section>
+  <section class="pv"><h2>Preview</h2><article id="pv"></article></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
